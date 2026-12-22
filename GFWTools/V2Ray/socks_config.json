@@ -55,27 +55,23 @@
     }
   ],
   "routing": {
-    "domainStrategy": "IPIfNonMatch",
+    "domainStrategy": "IPOnDemand",
+    "domainMatcher": "mph",
     "rules": [
       {
         "type": "field",
-        "outboundTag": "reject",
-        "domain": ["geosite:category-ads-all"]
+        "outboundTag": "proxy",
+        "domain": ["geosite:pikpak", "geosite:geolocation-!cn"]
       },
       {
         "type": "field",
         "outboundTag": "direct",
-        "domain": ["regexp:^(dl-)|(vod).*\\.mypikpak\\.com$"]
+        "domain": ["geosite:cn", "full:home.go-back.win"]
       },
       {
         "type": "field",
         "outboundTag": "proxy",
-        "domain": ["geosite:geolocation-!cn"]
-      },
-      {
-        "type": "field",
-        "outboundTag": "proxy",
-        "ip": ["geoip:telegram", "geoip:twitter", "geoip:google"]
+        "ip": ["geoip:!cn"]
       },
       {
         "type": "field",
