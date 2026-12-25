@@ -67,17 +67,28 @@
     }    
   ],
   "routing": {
-    "domainStrategy": "IPIfNonMatch",
+    "domainStrategy": "IPOnDemand",
+    "domainMatcher": "mph",
     "rules": [
       {
         "type": "field",
         "outboundTag": "proxy",
-        "domain": ["geosite:geolocation-!cn"]
+        "domain": ["geosite:pikpak", "geosite:geolocation-!cn"]
+      },
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "domain": ["geosite:cn"]
+      },
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "ip": ["geoip:private"]
       },
       {
         "type": "field",
         "outboundTag": "proxy",
-        "ip": ["geoip:telegram"]
+        "ip": ["geoip:!cn"]
       },
       {
         "type": "field",
