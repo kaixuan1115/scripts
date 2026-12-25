@@ -66,7 +66,12 @@
       {
         "type": "field",
         "outboundTag": "direct",
-        "domain": ["geosite:cn", "full:home.go-back.win"]
+        "domain": ["geosite:cn"]
+      },
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "ip": ["geoip:private"]
       },
       {
         "type": "field",
